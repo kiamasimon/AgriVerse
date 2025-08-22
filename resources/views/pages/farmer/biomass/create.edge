@@ -1,0 +1,135 @@
+@component('components/layout/farmer_base')
+@slot('styles')
+    
+@end
+
+@slot('main')
+    <div class="container-xl">
+        <div class="card">
+        <div class="card-header">
+            <h4 class="card-title">Create Event</h4>
+        </div>
+
+        <div class="card-body">
+            <form method="POST" action="{{ route('farmer.biomass-events-store') }}">
+                {{ csrfField() }}.
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="ratio ratio-16x9">
+                            <div id="map" class="map map-lg rounded" style="height: 400px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label class="form-label">GPS Lat</label>
+                            <input type="text" class="form-control" id="gpsLat"/>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label class="form-label">GPS Long</label>
+                            <input type="text" class="form-control" id="gpsLng"/>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-2">
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label class="form-label">Event Type</label>
+                            <select class="form-control">
+                                <option>Type 1</option>
+                                <option>Type 2</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-2">
+                        <div class="form-group">
+                            <label class="form-label">Amount (Kgs)</label>
+                            <input type="number" class="form-control"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label class="form-label">Pyrolysis Date</label>
+                            <input type="date" class="form-control"/>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label class="form-label">Estimated Biochar/Kg</label>
+                            <input type="number" class="form-control"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label class="form-label">Photos</label>
+                            <input type="file" multiple class="form-control"/>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        
+                    </div>
+                </div>
+
+                <div class="row mt-5">
+                    <div class="col-6">
+                        <button type="submit" class="btn btn-sm btn-primary">Submit</button>
+                    </div>
+
+                    <div class="col-6">
+                        
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+    </div>
+</div>
+
+@end
+
+@slot('scripts')
+    <script src="https://api.mapbox.com/mapbox-gl-js/v1.8.0/mapbox-gl.js" defer=""></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        mapboxgl.accessToken = "pk.eyJ1IjoidGFibGVyIiwiYSI6ImNscHh3dnhndjB2M3QycW85bGd0NXRmZ3YifQ.9LfHPsNoEXQH-xzz-81Ffw";
+        const map = new mapboxgl.Map({
+          container: "map",
+          style: "mapbox://styles/mapbox/streets-v11",
+          zoom: 13,
+          center: [36.8219, -1.2921],
+        });
+
+        let marker;
+
+        map.on('click', (e) => {
+            const lng = e.lngLat.lng;
+            const lat = e.lngLat.lat;
+
+            console.log(`Clicked at: ${lng}, ${lat}`);
+            document.querySelector("#gpsLat").value = lat.toFixed(6);
+            document.querySelector("#gpsLng").value = lng.toFixed(6);
+
+            if (marker) marker.remove();
+            marker = new mapboxgl.Marker().setLngLat([lng, lat]).addTo(map);
+
+        });
+      });
+    
+  </script>
+@end
+@endcomponent

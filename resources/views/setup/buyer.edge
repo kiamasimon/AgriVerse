@@ -1,0 +1,9 @@
+@layout()
+  <h1>Buyer profile</h1>
+  <form method="POST" action="/post-register/buyer">
+    {{ csrfField() }}
+    <label>Company name <input name="company_name" required /></label>
+    <label>Job title <input name="job_title" /></label>
+    <button type="submit">Save & go to dashboard</button>
+  </form>
+@end

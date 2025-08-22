@@ -1,0 +1,45 @@
+@layout()
+  
+  <form method="POST" action="/post-register/farmer">
+    {{ csrfField() }}
+
+    <div class="row">
+      <div class="col-sm-3">
+        
+      </div>
+
+      <div class="col-sm-6">
+        <div class="card">
+          <div class="card-header">
+            <h4>Farmer profile</h1>
+          </div>
+
+          <div class="card-body">
+            <form>
+              <div class="form-group">
+                <label>Farm name </label>
+                <input name="farm_name"  class="form-control"/>
+              </div>
+
+              <div class="form-group">
+                <label>Location</label>
+                <input name="location" class="form-control"/>
+              </div>
+
+              <br>
+
+              <div class="form-group">
+                <button type="submit" class="btn btn-primary ">Save & go to dashboard</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-3">
+        
+      </div>
+    </div>
+
+  </form>
+@end

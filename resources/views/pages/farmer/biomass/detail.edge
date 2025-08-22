@@ -1,0 +1,53 @@
+@component('components/layout/farmer_base')
+@slot('styles')
+    
+@end
+
+@slot('main')
+    <div class="container-xl">
+        <div class="card">
+
+            <div class="card-header">
+                <h4 class="card-title">Event Details</h4>
+            </div>
+
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6">
+                        <p>
+                            <strong>Event Type</strong>
+                        </p>
+
+                        <p>
+                            <strong>Pyrolysis Date</strong>
+                        </p>
+
+                        <p>
+                            <strong>GPS Latitude</strong>
+                        </p>
+
+                        <p>
+                            <strong>hcsTopicId</strong>
+                        </p>
+                    </div>
+
+                    <div class="col-6">
+                        <p>
+                            <strong>Amount (Kgs)</strong>
+                        </p>
+
+                        <p>
+                            <strong>Estimated Biochar/(Kg)</strong>
+                        </p>
+
+                        <p>
+                            <strong>GPS Longitude<strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+@end
+@endcomponent

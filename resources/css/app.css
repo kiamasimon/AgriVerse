@@ -1,0 +1,7 @@
+/* Import Tabler core CSS */
+@import "@tabler/core/dist/css/tabler.min.css";
+
+/* Optionally import Tabler plugins */
+@import "@tabler/core/dist/css/tabler-flags.min.css";
+@import "@tabler/core/dist/css/tabler-payments.min.css";
+@import "@tabler/core/dist/css/tabler-vendors.min.css";
