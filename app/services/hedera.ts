@@ -218,9 +218,6 @@ export default class HederaService {
    * Returns new accountId and its private key (store securely!)
    */
   public async createCustodialAccount(initialHbar = '5'): Promise<{ accountId: string; privateKey: string; receipt: TransactionReceipt }> {
-    if (this.mock) {
-      return { accountId: `0.0.${Math.floor(Math.random() * 1_000_000)}`, privateKey: `mock-key-${Date.now()}`, receipt: { status: 'SUCCESS', mock: true } as any }
-    }
 
     const client = this.getClient()
     const newKey = PrivateKey.generateED25519()

@@ -15,33 +15,33 @@
                 <div class="row">
                     <div class="col-6">
                         <p>
-                            <strong>Event Type</strong>
+                            <strong>Event Type: </strong> {{ bio_mass_event.biomassType }}
                         </p>
 
                         <p>
-                            <strong>Pyrolysis Date</strong>
+                            <strong>Pyrolysis Date: </strong> {{ bio_mass_event.pyrolysisDate }}
                         </p>
 
                         <p>
-                            <strong>GPS Latitude</strong>
+                            <strong>Location GPS Latitude: </strong> {{ bio_mass_event.gpsLat }}
                         </p>
 
                         <p>
-                            <strong>hcsTopicId</strong>
+                            <strong>hcsTopicId: </strong> {{ bio_mass_event.hcsTopicId }}
                         </p>
                     </div>
 
                     <div class="col-6">
                         <p>
-                            <strong>Amount (Kgs)</strong>
+                            <strong>Bio Mass Amount (Kgs): </strong> {{ bio_mass_event.biomassAmountKg }}
                         </p>
 
                         <p>
-                            <strong>Estimated Biochar/(Kg)</strong>
+                            <strong>Estimated Biochar/(Kg) </strong> {{ bio_mass_event.estimatedBiocharKg }}
                         </p>
 
                         <p>
-                            <strong>GPS Longitude<strong>
+                            <strong>GPS Longitude: <strong> {{ bio_mass_event.gpsLng }}
                         </p>
                     </div>
                 </div>
@@ -50,4 +50,8 @@
     </div>
 
 @end
+
+@slot('scripts')
+    
+  @end
 @endcomponent

@@ -20,7 +20,7 @@ export default class FarmerBioMassController {
     try {
       const farmer = await Farmer.findByOrFail('user_id', auth.user!.id)
       const data = request.only([
-        'biomassType', 'biomassAmountKg', 'pyrolysisDate',
+        'gpsLat', 'gpsLng', 'photos', 'biomassType', 'biomassAmountKg', 'pyrolysisDate', 'estimatedBiocharKg'
       ])
 
       const d = {
@@ -35,6 +35,7 @@ export default class FarmerBioMassController {
       session.flash({ success: 'Biomass event created successfully!' })
       return response.redirect().toRoute('farmer.biomass-events.show', { id: biomassEvent.id })
     } catch (error) {
+      console.log(error)
       session.flash({ error: 'Failed to create biomass event' })
       return response.redirect().back()
     }
@@ -42,19 +43,19 @@ export default class FarmerBioMassController {
 
   async show ({params, view}: HttpContext){
 
-    const farmer = await Farmer.findOrFail(params.id)
+    const bio_mass_event = await BiomassEvent.findOrFail(params.id)
 
-    return view.render('pages/farmer/biomass/detail', {farmer})
+    return view.render('pages/farmer/biomass/detail', {bio_mass_event})
   }
 
   async destroy({ params, response }: HttpContext) {
     const id = params.id
-    const farmer = await Farmer.find(id)
+    const bio_mass_event = await BiomassEvent.find(id)
 
-    if (!farmer) {
+    if (!bio_mass_event) {
       return response.notFound({ message: 'Farmer not found' })
     }
-    await farmer.delete()
+    await bio_mass_event.delete()
 
     return response.ok({ message: 'Farmer deleted successfully' })
   }

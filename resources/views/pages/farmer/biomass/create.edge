@@ -24,14 +24,14 @@
                     <div class="col-6">
                         <div class="form-group">
                             <label class="form-label">GPS Lat</label>
-                            <input type="text" class="form-control" id="gpsLat"/>
+                            <input type="text" class="form-control" id="gpsLat" name="gpsLat"/>
                         </div>
                     </div>
 
                     <div class="col-6">
                         <div class="form-group">
                             <label class="form-label">GPS Long</label>
-                            <input type="text" class="form-control" id="gpsLng"/>
+                            <input type="text" class="form-control" id="gpsLng" name="gpsLng"/>
                         </div>
                     </div>
                 </div>
@@ -39,10 +39,14 @@
                 <div class="row mt-2">
                     <div class="col-6">
                         <div class="form-group">
-                            <label class="form-label">Event Type</label>
-                            <select class="form-control">
-                                <option>Type 1</option>
-                                <option>Type 2</option>
+                            <label class="form-label">Bio Mass Type</label>
+                            <select class="form-control" name="biomassType">
+                                <option value="Coffee Husks">Coffee Husks</option>
+                                <option value="Cocoa Pods">Cocoa Pods</option>
+                                <option value="Cotton Stalks">Cotton Stalks</option>
+                                <option value="Palm Kernel Shells">Palm Kernel Shells</option>
+                                <option value="Coconut Husks">Coconut Husks</option>
+                                <option value="Cassava Peels">Cassava Peels</option>
                             </select>
                         </div>
                     </div>
@@ -50,7 +54,7 @@
                     <div class="col-2">
                         <div class="form-group">
                             <label class="form-label">Amount (Kgs)</label>
-                            <input type="number" class="form-control"/>
+                            <input type="number" class="form-control" name="biomassAmountKg"/>
                         </div>
                     </div>
                 </div>
@@ -59,14 +63,14 @@
                     <div class="col-6">
                         <div class="form-group">
                             <label class="form-label">Pyrolysis Date</label>
-                            <input type="date" class="form-control"/>
+                            <input type="date" class="form-control" name="pyrolysisDate"/>
                         </div>
                     </div>
 
                     <div class="col-6">
                         <div class="form-group">
                             <label class="form-label">Estimated Biochar/Kg</label>
-                            <input type="number" class="form-control"/>
+                            <input type="number" class="form-control" name="estimatedBiocharKg"/>
                         </div>
                     </div>
                 </div>
@@ -75,7 +79,7 @@
                     <div class="col-6">
                         <div class="form-group">
                             <label class="form-label">Photos</label>
-                            <input type="file" multiple class="form-control"/>
+                            <input type="file" multiple class="form-control" name="photos"/>
                         </div>
                     </div>
 

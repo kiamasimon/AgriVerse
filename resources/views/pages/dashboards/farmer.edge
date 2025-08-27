@@ -1,4 +1,8 @@
 @component('components/layout/farmer_base')
+@slot('styles')
+    
+@end
+
 @slot('main')
   <div class="page-header d-print-none" aria-label="Page header">
           <div class="container-xl">
@@ -2553,5 +2557,9 @@
   <p>Welcome, {{ auth.user.email }}</p>
   <p>Your farm: {{ auth.user.farmer?.farmName || '—' }}</p>
 
+  @end
+
+  @slot('scripts')
+    
   @end
 @endcomponent
